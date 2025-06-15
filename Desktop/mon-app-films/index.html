@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application de Films</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="searchContainer">
+        <input type="text" id="search" placeholder="Rechercher un film...">
+        <button id="searchBtn">Rechercher</button>
+        <button id="favoritesBtn">Mes Favoris</button>
+    </div>
+    
+    <div id="genreButtons"></div>
+    
+    <div id="movieList"></div>
+    
+    <dialog id="movieDialog">
+        <div class="dialogContent">
+            <div class="dialogImage">
+                <img id="dialogImage" src="" alt="">
+            </div>
+            <div class="dialogInfo">
+                <h2 id="dialogTitle"></h2>
+                <div class="dialogMeta">
+                    <span id="dialogRating"></span>
+                    <span id="dialogYear"></span>
+                    <span id="dialogRuntime"></span>
+                </div>
+                <div id="dialogGenres" class="dialogGenres"></div>
+                <p id="dialogOverview" class="dialogOverview"></p>
+                <div id="dialogCast" class="dialogCast"></div>
+                <div class="dialogActions">
+                    <button id="dialogFavoriteBtn" class="dialogBtn dialogFavoriteBtn">❤️ Ajouter aux favoris</button>
+                    <button id="dialogCloseBtn" class="dialogBtn dialogCloseBtn">Fermer</button>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <script src="script.js"></script>
+</body>
+</html>

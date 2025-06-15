@@ -1,0 +1,331 @@
+/* Styles généraux */
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background-color: #f5f5f5;
+}
+
+/* Conteneur de recherche */
+#searchContainer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 10px;
+}
+
+#search {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+#searchBtn, #favoritesBtn {
+    padding: 10px 20px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+#favoritesBtn {
+    background-color: #dc3545;
+}
+
+#searchBtn:hover {
+    background-color: #0056b3;
+}
+
+#favoritesBtn:hover {
+    background-color: #c82333;
+}
+
+/* Boutons de genres */
+#genreButtons {
+    margin: 20px 0;
+    text-align: center;
+}
+
+.genreButton {
+    padding: 10px 20px;
+    margin: 5px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+    border-radius: 25px;
+    transition: all 0.3s;
+}
+
+.genreButton:hover, .genreButton.active {
+    background-color: #0056b3;
+    transform: scale(1.05);
+}
+
+/* Liste des films */
+#movieList {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 20px 0;
+}
+
+.movieItem {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    overflow: hidden;
+    position: relative;
+}
+
+.movieItem:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+.movieItem img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.movieInfo {
+    padding: 15px;
+}
+
+.movieTitle {
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.movieRating {
+    color: #666;
+    font-size: 14px;
+}
+
+/* Bouton favori sur les cartes */
+.favoriteBtn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+
+.favoriteBtn:hover {
+    background: white;
+    transform: scale(1.1);
+}
+
+.favoriteBtn.active {
+    color: #dc3545;
+}
+
+/* Dialog modal */
+dialog {
+    max-width: 800px;
+    width: 90%;
+    border: none;
+    border-radius: 15px;
+    padding: 0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.dialogContent {
+    display: flex;
+    min-height: 400px;
+}
+
+.dialogImage {
+    flex: 0 0 300px;
+}
+
+.dialogImage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 15px 0 0 15px;
+}
+
+.dialogInfo {
+    flex: 1;
+    padding: 30px;
+    position: relative;
+}
+
+.dialogTitle {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.dialogMeta {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+    color: #666;
+}
+
+.dialogOverview {
+    line-height: 1.6;
+    margin-bottom: 20px;
+    color: #444;
+}
+
+.dialogGenres {
+    margin-bottom: 20px;
+}
+
+.genre-tag {
+    display: inline-block;
+    background: #007bff;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+    margin-right: 5px;
+    margin-bottom: 5px;
+}
+
+/* Informations du réalisateur */
+.director-info {
+    margin-bottom: 15px;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.director-info strong {
+    color: #333;
+}
+
+/* Cast */
+.dialogCast {
+    margin-bottom: 20px;
+}
+
+.cast-list {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.cast-member {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 80px;
+}
+
+.cast-member img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 5px;
+    border: 2px solid #ddd;
+}
+
+.cast-member-name {
+    font-size: 12px;
+    color: #333;
+    font-weight: bold;
+}
+
+.cast-member-character {
+    font-size: 11px;
+    color: #666;
+    font-style: italic;
+}
+
+/* Boutons du dialog */
+.dialogActions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.dialogBtn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.dialogFavoriteBtn {
+    background-color: #dc3545;
+    color: white;
+}
+
+.dialogFavoriteBtn:hover {
+    background-color: #c82333;
+}
+
+.dialogCloseBtn {
+    background-color: #6c757d;
+    color: white;
+}
+
+.dialogCloseBtn:hover {
+    background-color: #545b62;
+}
+
+/* États de chargement et erreur */
+.loading {
+    text-align: center;
+    padding: 50px;
+    font-size: 18px;
+    color: #666;
+}
+
+.error {
+    text-align: center;
+    padding: 50px;
+    color: #dc3545;
+    font-size: 16px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .dialogContent {
+        flex-direction: column;
+    }
+    
+    .dialogImage {
+        flex: none;
+        height: 300px;
+    }
+    
+    .dialogImage img {
+        border-radius: 15px 15px 0 0;
+    }
+    
+    #movieList {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    }
+}
